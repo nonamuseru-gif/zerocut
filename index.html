@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b14">
+<title>ZeroCut Studio</title>
+<style>
+:root{
+  --bg:#0b0b14;--bg2:#12121f;--card:#171727;--card2:#1e1e33;--line:#2a2a44;
+  --tx:#f3f2ff;--mut:#9a98bd;--ok:#34d399;--warn:#fbbf24;--err:#fb7185;
+  --a1:#7c5cff;--a2:#ff5c9d;--a3:#ffb25c;--a4:#35d0ff;
+  --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+  --r:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;background:radial-gradient(900px 500px at 85% -10%,rgba(124,92,255,.22),transparent 60%),radial-gradient(700px 480px at -10% 10%,rgba(255,92,157,.14),transparent 60%),var(--bg);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:#b7a6ff}
+header{position:sticky;top:0;z-index:30;background:rgba(11,11,20,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hin{max-width:960px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.4px}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-size:13px;box-shadow:0 6px 20px rgba(255,92,157,.35)}
+nav{margin-left:auto;display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);padding:3px;border-radius:12px}
+nav button{border:0;background:none;color:var(--mut);padding:7px 13px;border-radius:9px;cursor:pointer;font-weight:600;touch-action:manipulation}
+nav button.on{background:var(--card2);color:#fff}
+@media(max-width:480px){.hin{gap:8px;padding:10px 12px}nav button{padding:7px 9px;font-size:14px}.brand{font-size:17px}}
+main{max-width:960px;margin:0 auto;padding:18px 16px 70px}
+.view{display:none}.view.on{display:block}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:6px 0 4px;letter-spacing:-.8px}
+h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:0 0 10px;font-size:19px}h3{margin:0 0 8px;font-size:15px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px}
+label.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cap{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--mut);font-weight:700}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;min-width:0;font-size:16px}
+input:focus,select:focus,textarea:focus{border-color:var(--a1);box-shadow:0 0 0 3px rgba(124,92,255,.2)}
+textarea{resize:vertical}
+#idea{min-height:104px;font-size:17px}
+.grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.grid3{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}.grid.m1{grid-template-columns:1fr}}
+.seg{display:flex;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:none;color:var(--mut);padding:9px 6px;border-radius:9px;cursor:pointer;font-weight:600;white-space:nowrap;touch-action:manipulation}
+.seg button.on{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(255,92,157,.25)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg2);padding:7px 12px;border-radius:99px;cursor:pointer;font-size:14px;touch-action:manipulation}
+.chip.on{border-color:var(--a2);background:rgba(255,92,157,.15)}
+.btn{border:1px solid var(--line);background:var(--card2);padding:10px 15px;border-radius:12px;cursor:pointer;font-weight:600;touch-action:manipulation}
+.btn:hover{border-color:var(--a1)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{padding:6px 10px;font-size:13px;border-radius:9px}
+.btn.pri{background:var(--grad);border:0;color:#fff}
+.btn.danger{color:var(--err)}
+.big{width:100%;padding:18px;font-size:19px;font-weight:800;letter-spacing:.6px;border-radius:16px;border:0;background:var(--grad);color:#fff;cursor:pointer;box-shadow:0 12px 36px rgba(255,92,157,.35);touch-action:manipulation}
+.big:disabled{opacity:.6;cursor:wait}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--mut);padding:6px 0}
+.note{font-size:13px;color:var(--mut);background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;margin:10px 0}
+.note b{color:var(--tx)}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;background:var(--card2);color:var(--mut)}
+.badge.ok{background:#0d3a2c;color:var(--ok)}.badge.warn{background:#3b3010;color:var(--warn)}.badge.err{background:#3d1520;color:var(--err)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.st{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut);background:var(--bg2)}
+.st b{display:block;font-size:13px;color:var(--tx)}
+.st.act{border-color:var(--a1)}.st.done{border-color:var(--ok)}.st.done b{color:var(--ok)}.st.bad{border-color:var(--err)}
+.bar{height:8px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .3s}
+#msg{margin-top:10px;font-size:14px}
+#msg.err{color:var(--err)}#msg.ok{color:var(--ok)}#msg.warn{color:var(--warn)}
+.scene{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px}
+@media(max-width:560px){.scene{grid-template-columns:96px minmax(0,1fr)}}
+.sthumb{aspect-ratio:9/16;border-radius:12px;background:var(--bg2);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;color:var(--mut);font-size:12px;text-align:center;position:relative}
+.sthumb video{width:100%;height:100%;object-fit:cover;display:block}
+.sthumb .n{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.65);border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;z-index:2}
+.lines{display:grid;gap:8px}
+.line{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.line{grid-template-columns:1fr}}
+.line textarea{min-height:48px;font-size:14px;padding:8px 10px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.final video{width:100%;max-width:340px;border-radius:16px;background:#000;display:block;margin:0 auto}
+.list{display:grid;gap:10px}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.item .t{min-width:0;flex:1}
+.item .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t span{color:var(--mut);font-size:13px}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,480px);pointer-events:none}
+.tt{background:var(--card2);border:1px solid var(--line);border-left:4px solid var(--a1);padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:14px}
+.tt.err{border-left-color:var(--err)}.tt.ok{border-left-color:var(--ok)}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+[hidden]{display:none!important}
+ol.how{margin:6px 0 10px;padding-left:20px}ol.how li{margin:6px 0}
+details.guide{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:4px 12px;margin:10px 0}
+details.guide ol{margin:6px 0 10px;padding-left:20px}details.guide li{margin:4px 0}
+.warn{border:1px solid var(--warn);background:rgba(251,191,36,.08);color:var(--tx);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.stl{display:grid;gap:6px}.stl div{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:14px}
+code{background:var(--bg2);padding:1px 6px;border-radius:6px;font-size:13px}
+.dim{color:var(--mut)}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="brand"><span class="logo">▶</span>ZeroCut</div>
+  <nav id="nav"><button data-v="create" class="on">Create</button><button data-v="library">Library</button><button data-v="settings">Settings</button></nav>
+</div></header>
+
+<main>
+<!-- ================= CREATE ================= -->
+<section class="view on" id="v-create">
+  <h1>Make a <span>real AI video</span> in one tap</h1>
+  <p class="sub">Story, characters, AI-generated clips, voice, subtitles, music and 9:16 MP4. No zoom tricks: every scene is a real generated or imported video clip.</p>
+
+  <div class="card">
+    <label class="f"><span class="cap">Your idea</span>
+      <textarea id="idea" placeholder="e.g. A tiny astronaut cat discovers a glowing garden on the Moon"></textarea></label>
+
+    <div class="grid m1" style="margin-top:14px">
+      <div class="f"><span class="cap">Video language (voice)</span><div class="seg" data-k="lang"><button data-v="en" class="on">English</button><button data-v="sq">Albanian</button></div></div>
+      <div class="f"><span class="cap">Voice</span><div class="seg" data-k="gender"><button data-v="f" class="on">Female</button><button data-v="m">Male</button></div></div>
+      <div class="f"><span class="cap">Subtitles</span><div class="seg" data-k="sub"><button data-v="en" class="on">English</button><button data-v="sq">Albanian</button><button data-v="off">Off</button></div></div>
+      <div class="f"><span class="cap">Length</span><div class="seg" data-k="dur"><button data-v="15">15s</button><button data-v="30" class="on">30s</button><button data-v="45">45s</button><button data-v="60">60s</button></div></div>
+    </div>
+
+    <div class="f" style="margin-top:14px"><span class="cap">Visual style</span>
+      <div class="seg" data-k="style"><button data-v="cinematic" class="on">Cinematic</button><button data-v="3d">3D</button><button data-v="real">Realistic</button><button data-v="cartoon">Cartoon</button></div></div>
+
+    <div class="f" style="margin-top:14px"><span class="cap">Recurring characters</span>
+      <div class="chips" id="charChips"></div>
+      <span class="dim" style="font-size:12px">Create characters in the Library. Their description is repeated in every scene prompt, and an optional reference image is used as the first frame.</span></div>
+
+    <details><summary>Advanced settings</summary>
+      <div class="grid m1" style="margin-top:8px">
+        <label class="f"><span class="cap">Video engine</span>
+          <select id="engine"><option value="colab" selected>Google Colab: LTX-Video on a free GPU (job file)</option><option value="browser">This browser: Hugging Face Space or imported clips</option></select></label>
+        <label class="f"><span class="cap">Seconds per clip</span>
+          <select id="clipSec"><option value="4" selected>4 s (recommended)</option><option value="5">5 s</option><option value="6">6 s</option></select></label>
+        <label class="f colabOnly"><span class="cap">Colab clip quality</span>
+          <select id="quality"><option value="fast" selected>Fast: 480×832 (safest on a T4)</option><option value="balanced">Balanced: 512×896</option><option value="high">High: 576×1024 (may run out of memory)</option></select></label>
+        <label class="f colabOnly"><span class="cap">Character continuity</span>
+          <select id="continuity"><option value="reference" selected>Reference image on every scene</option><option value="chain">Chain: last frame starts the next scene</option><option value="none">None: text prompts only</option></select></label>
+        <label class="f colabOnly"><span class="cap">Final video size</span>
+          <select id="colabRes"><option value="1080" selected>1080 × 1920 (upscaled from the clips)</option><option value="720">720 × 1280</option></select></label>
+        <label class="f"><span class="cap">Music</span>
+          <select id="mood"><option value="none">None</option><option value="calm">Calm</option><option value="lofi">Lo-fi</option><option value="upbeat" selected>Upbeat</option><option value="epic">Epic</option><option value="mystery">Mystery</option></select></label>
+        <label class="f"><span class="cap">Music volume: <b id="musVolV">30</b>%</span><input type="range" id="musVol" min="0" max="100" value="30"></label>
+        <label class="f browserOnly"><span class="cap">Voice source</span>
+          <select id="voiceMode"><option value="ai" selected>AI voice (Kokoro / Azure)</option><option value="own">My own recording or upload</option></select></label>
+        <label class="f browserOnly"><span class="cap">English AI voice engine</span>
+          <select id="enEngine"><option value="kokoro" selected>Kokoro (free, in your browser)</option><option value="azure">Azure (uses your Azure free quota)</option></select></label>
+        <label class="f"><span class="cap">Character reference</span>
+          <select id="charMode"><option value="image" selected>Use reference image as first frame</option><option value="text">Description text only</option></select></label>
+        <label class="f browserOnly"><span class="cap">Export size (this browser)</span>
+          <select id="res"><option value="720" selected>720 × 1280</option><option value="1080">1080 × 1920</option></select></label>
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="review" checked> Pause after the story so I can review and edit it before spending clip quota</label>
+    </details>
+  </div>
+
+  <div id="azWarn" class="warn" hidden><b>Azure Speech key + region required.</b> Albanian AI voices come from Azure and will not work without them. Add both in Settings, or pick "My own recording or upload" under Advanced settings → Voice source.</div>
+  <button class="big" id="btnCreate">CREATE VIDEO</button>
+
+  <div id="runCard" class="card" style="margin-top:14px" hidden>
+    <div class="steps" id="steps">
+      <div class="st" data-s="story"><b>Story</b><span>script + translation</span></div>
+      <div class="st" data-s="voice"><b>Voice</b><span>narration</span></div>
+      <div class="st" data-s="clips"><b>Clips</b><span>real AI video</span></div>
+      <div class="st" data-s="render"><b>Edit</b><span>MP4 9:16</span></div>
+    </div>
+    <div class="bar"><i id="barI"></i></div>
+    <div id="msg"></div>
+  </div>
+
+  <div id="projCard" hidden>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div style="min-width:0"><h2 id="pTitle" style="margin:0">Project</h2><span class="dim" id="pMeta"></span></div>
+        <div class="row">
+          <button class="btn sm" id="btnTrans"></button>
+          <button class="btn sm" id="btnSave">Save</button>
+        </div>
+      </div>
+      <input type="text" id="pTitleIn" style="margin-top:10px" placeholder="Video title">
+      <div class="acts" id="browserActs"><button class="btn pri" id="btnGo">Generate clips &amp; render video</button><button class="btn" id="btnMissing">Generate missing clips only</button></div>
+    </div>
+    <div id="colabCard" class="card" hidden>
+      <h2 style="margin-bottom:4px">Make this video in Google Colab <span class="badge warn" id="colabBadge">NOT TESTED</span></h2>
+      <p class="sub" style="margin:0 0 6px">Colab's free GPU makes the real AI video clips, then adds voice, subtitles and music and returns one finished vertical MP4.</p>
+      <ol class="how">
+        <li><b>Send the job to Google Drive.</b> Tap <i>Share job</i> and choose Drive (folder <code>ZeroCut/jobs</code>). If no share sheet appears, use <i>Download job file</i>, then upload it to that Drive folder from the Files app.</li>
+        <li><b>Open the ZeroCut notebook in Colab</b> in Safari and choose Runtime → Run all. Allow Drive access when asked. It picks up the newest job. Keep the tab open.</li>
+        <li><b>When it prints DONE</b>, open <code>ZeroCut/output</code> in the Drive app, save the MP4 to Files or Photos, then tap <i>Attach finished MP4</i> here, or post it directly.</li>
+      </ol>
+      <div class="acts"><button class="btn pri" id="btnShareJob">Share job</button><button class="btn" id="btnDlJob">Download job file</button><button class="btn" id="btnCopyJob">Copy job text</button><button class="btn" id="btnAttach">Attach finished MP4</button></div>
+      <div id="jobInfo" class="note"></div>
+      <div class="note">Post it as AI-generated: TikTok and YouTube ask creators to label AI content, and the model's licence expects machine-generated content to be disclosed.</div>
+    </div>
+    <div id="scenes"></div>
+    <div id="final" class="card final" hidden>
+      <h2>Your video</h2>
+      <video id="finalV" controls playsinline></video>
+      <div class="acts" style="justify-content:center"><a class="btn pri" id="dl" download>⬇ Download MP4</a><span class="badge" id="finalInfo"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIBRARY ================= -->
+<section class="view" id="v-library">
+  <h2>Projects &amp; stories</h2>
+  <p class="sub">Saved in this browser on this device (clips, voices and finished videos included).</p>
+  <div class="list" id="projList"></div>
+  <hr>
+  <h2>Characters</h2>
+  <div class="card">
+    <div class="grid m1">
+      <label class="f"><span class="cap">Name</span><input type="text" id="chName" placeholder="e.g. Luna the astronaut cat"></label>
+      <label class="f"><span class="cap">Reference image (optional)</span><input type="file" id="chImg" accept="image/*"></label>
+    </div>
+    <label class="f" style="margin-top:10px"><span class="cap">Fixed visual description (repeated in every scene)</span>
+      <textarea id="chDesc" rows="3" placeholder="e.g. small orange tabby cat, white astronaut suit with a round glass helmet, green eyes, red scarf"></textarea></label>
+    <div class="acts"><button class="btn pri" id="btnChSave">Save character</button><button class="btn" id="btnChClear">Clear form</button></div>
+  </div>
+  <div class="list" id="charList"></div>
+</section>
+
+<!-- ================= SETTINGS ================= -->
+<section class="view" id="v-settings">
+  <h2>Settings</h2>
+  <p class="sub">Keys stay in this browser (localStorage). Nothing is sent anywhere except to the service you use. Nothing here costs money unless you upgrade a service yourself.</p>
+
+  <div class="card"><h3>Service status on this device</h3>
+    <div class="stl" id="statusList"></div>
+    <div class="note">A service only shows <b>WORKS</b> after it really succeeded here. Everything else stays <b>NOT TESTED</b>. For voices, WORKS means audio was produced. Only your ears can judge the pronunciation.</div>
+    <details class="guide"><summary>Free setup, step by step</summary>
+      <b>1. Groq (story and translation)</b><ol><li>Open console.groq.com and sign in (email or Google).</li><li>API Keys → Create API Key → copy it.</li><li>Paste it below under Groq API key, then press Test story AI connection.</li></ol>
+      <b>2. Hugging Face (AI video clips)</b><ol><li>Create a free account at huggingface.co/join.</li><li>Profile → Settings → Access Tokens → Create new token → type Read → copy it.</li><li>Paste it below, keep the suggested Space, press Test connection, then Generate one test clip.</li></ol>
+      <b>3. Azure (Albanian voices, optional)</b><ol><li>Sign up at azure.microsoft.com/free. Azure may ask for a phone number and a card for identity checks. If you do not want to give a card, stop here and use your own recorded voice for Albanian.</li><li>In portal.azure.com choose Create a resource → Speech → pricing tier <b>Free F0</b> (500,000 characters a month) → pick a region such as West Europe.</li><li>Open the new resource → Keys and Endpoint → copy KEY 1 and the Location/Region (for example <code>westeurope</code>).</li><li>Paste both below and press the Albanian test buttons.</li></ol>
+      Nothing here needs payment. If any site asks you to pay, you can stop and nothing in ZeroCut will break.
+    </details>
+  </div>
+
+  <div class="card"><h3>Story &amp; translation AI</h3>
+    <div class="grid m1">
+      <label class="f"><span class="cap">Provider</span><select id="textProv"><option value="groq">Groq (free key)</option><option value="gemini">Google Gemini (free key)</option></select></label>
+      <label class="f"><span class="cap">Groq model</span><input type="text" id="groqModel"></label>
+      <label class="f"><span class="cap">Groq API key</span><input type="password" id="groqKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gsk_..."></label>
+      <label class="f"><span class="cap">Gemini model</span><input type="text" id="gemModel"></label>
+      <label class="f"><span class="cap">Gemini API key</span><input type="password" id="gemKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="AIza..."></label>
+    </div>
+    <div class="acts"><button class="btn" id="btnTextTest">Test story AI connection</button></div><div id="textTestOut" class="note" style="display:none"></div>
+    <div class="note">Albanian text quality depends on the model. Always read the Albanian lines before you publish. If one provider writes unnatural Albanian, switch to the other.</div>
+  </div>
+
+  <div class="card"><h3>Real AI video clips: Hugging Face Space <span class="badge warn">experimental</span></h3>
+    <div class="grid m1">
+      <label class="f"><span class="cap">Hugging Face token (read)</span><input type="password" id="hfToken" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="hf_..."></label>
+      <label class="f"><span class="cap">Space ID</span><input type="text" id="hfSpace" placeholder="owner/space-name"></label>
+      <label class="f"><span class="cap">Profile</span><select id="hfProfile"><option value="smikke">Wan 2.2 (Smikke/wan2-video-generation, 24 fps)</option><option value="ltx2">LTX style (prompt, duration, image)</option><option value="wan22">Wan 2.2 style (prompt, duration_seconds)</option><option value="custom">Custom (JSON below)</option></select></label>
+      <label class="f"><span class="cap">Endpoint name</span><input type="text" id="hfEndpoint" placeholder="/generate_video"></label>
+    </div>
+    <label class="f" style="margin-top:10px"><span class="cap">Custom parameters (JSON). Placeholders: "{{prompt}}", "{{duration}}", "{{image}}"</span>
+      <textarea id="hfCustom" rows="4" spellcheck="false"></textarea></label>
+    <div class="acts"><button class="btn" id="btnHfTest">Test connection &amp; show the Space's API</button><button class="btn pri" id="btnHfClip">Generate one test clip</button></div>
+    <div id="hfClipOut" class="note" style="display:none"></div><video id="hfClipV" controls playsinline muted style="display:none;width:100%;max-width:240px;border-radius:12px;margin:8px 0"></video>
+    <pre id="hfOut" class="note" style="white-space:pre-wrap;display:none;max-height:240px;overflow:auto"></pre>
+    <div class="note"><b>Honest limits.</b> A free Hugging Face account gets about 5 GPU minutes per day, and forum reports say only a few runs per day (roughly 3 to 5 short clips). Community Spaces change or break without notice, so the Space ID and parameters are yours to set. Use "Test connection" to see what a Space actually accepts. Clips you finish are saved, so a long video can continue the next day. You can also import clips from any other tool.</div>
+  </div>
+
+  <div class="card"><h3>Voices</h3>
+    <div class="warn"><b>Azure Speech key + region are required for Albanian AI voices.</b> Without both, Albanian voices cannot be generated.</div>
+    <div class="grid m1">
+      <label class="f"><span class="cap">Azure Speech key (for Albanian)</span><input type="password" id="azKey" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      <label class="f"><span class="cap">Azure region</span><input type="text" id="azRegion" placeholder="e.g. westeurope"></label>
+    </div>
+    <div class="acts"><button class="btn" id="btnTestSq">▶ Test Albanian voice (female)</button><button class="btn" id="btnTestSqM">▶ Test Albanian voice (male)</button><button class="btn" id="btnTestEn">▶ Test English voice</button></div>
+    <div class="note"><b>How to hear the voices:</b> press ▶ Albanian female, then ▶ Albanian male. The sentence plays through your device speakers or headphones. On iPhone, turn off the silent switch and raise the volume, otherwise you hear nothing. If a button shows an error, the key or region is wrong.</div>
+    <div class="note"><b>Albanian providers that really support it:</b> Azure has two neural voices, <code>sq-AL-AnilaNeural</code> (female) and <code>sq-AL-IlirNeural</code> (male), on a free tier of 500,000 characters a month. Kokoro (the free English voice here) does <b>not</b> speak Albanian. Without an Azure key, Albanian narration needs your own recording. I could not listen to these voices, so judge the pronunciation with the test buttons before you rely on them.</div>
+  </div>
+
+  <div class="card"><h3>Storage</h3>
+    <div id="storeInfo" class="dim">Checking…</div>
+    <div class="note">Projects live in this browser's storage. Clearing site data deletes them. Download finished videos you want to keep.</div>
+  </div>
+</section>
+</main>
+<div id="toast"></div>
+
+<script type="module">
+/* =============================================================
+   ZeroCut Studio: personal AI video tool
+   - Real clips only: Hugging Face Space (experimental) or imported clips.
+   - No zoom/pan: if a scene has no clip, rendering is blocked.
+   ============================================================= */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+function toast(m,t='info',ms=5000){const d=document.createElement('div');d.className='tt '+t;d.textContent=m;$('#toast').appendChild(d);setTimeout(()=>d.remove(),ms)}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>res(i.files[0]||null);i.click()})}
+const LANG={en:'English',sq:'Albanian'};
+
+/* ---------------- storage (IndexedDB) ---------------- */
+let _db=null;
+function dbOpen(){return _db||(_db=new Promise((res,rej)=>{const r=indexedDB.open('zerocut-studio',1);
+  r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('projects',{keyPath:'id'});d.createObjectStore('characters',{keyPath:'id'})};
+  r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}))}
+async function tx(store,mode,fn){const d=await dbOpen();return new Promise((res,rej)=>{const t=d.transaction(store,mode),s=t.objectStore(store);const q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+const dbPut=(s,o)=>tx(s,'readwrite',x=>x.put(o)),dbDel=(s,id)=>tx(s,'readwrite',x=>x.delete(id)),dbAll=s=>tx(s,'readonly',x=>x.getAll()),dbGet=(s,id)=>tx(s,'readonly',x=>x.get(id));
+
+/* ---------------- settings ---------------- */
+const old=LS.get('zc_settings',{});
+const S=Object.assign({textProv:old.groqKey?'groq':(old.gemKey?'gemini':'groq'),groqKey:old.groqKey||'',groqModel:'openai/gpt-oss-120b',gemKey:old.gemKey||'',gemModel:old.gemModel||'gemini-flash-latest',
+  hfToken:'',hfSpace:'Smikke/wan2-video-generation',hfProfile:'smikke',hfEndpoint:'/generate_video',hfCustom:'{\n  "prompt": "{{prompt}}",\n  "duration": "{{duration}}",\n  "input_image": "{{image}}"\n}',azKey:'',azRegion:''},LS.get('zc2_settings',{}));
+if(!S.groqModel||S.groqModel==='llama-3.3-70b-versatile')S.groqModel='openai/gpt-oss-120b';
+const saveS=()=>LS.set('zc2_settings',S);
+const ST=LS.get('zc2_status',{});
+const STN=[['groq','Story AI (Groq or Gemini)'],['az_sq_f','Albanian female voice (Azure Anila)'],['az_sq_m','Albanian male voice (Azure Ilir)'],['kokoro','English voice (Kokoro)'],['hf','Real AI video clip (Hugging Face)'],['render','Final MP4 made in this browser'],['colab','Colab: a finished MP4 was attached (ZeroCut cannot verify how it was made)']];
+function mark(k,ok,detail){ST[k]={ok,detail:detail||'',t:Date.now()};LS.set('zc2_status',ST);renderStatus()}
+function renderStatus(){const el=document.getElementById('statusList');if(!el)return;el.innerHTML=STN.map(([k,n])=>{const x=ST[k];const b=!x?'<span class="badge">NOT TESTED</span>':x.ok?`<span class="badge ok">WORKS · ${new Date(x.t).toLocaleDateString()}</span>`:`<span class="badge err">FAILED · ${new Date(x.t).toLocaleDateString()}</span>`;return`<div><span>${n}</span>${b}</div>`}).join('')}
+const UI=Object.assign({engine:'colab',quality:'fast',continuity:'reference',colabRes:'1080',lang:'en',gender:'f',sub:'en',dur:'30',style:'cinematic',clipSec:'4',mood:'upbeat',musVol:30,voiceMode:'ai',enEngine:'kokoro',charMode:'image',res:'720',review:true,chars:[],subTouched:false},LS.get('zc2_ui',{}));
+const saveUI=()=>LS.set('zc2_ui',UI);
+
+/* ---------------- LLM ---------------- */
+function parseJSON(t){t=String(t).replace(/```json|```/g,'').trim();try{return JSON.parse(t)}catch{}const a=t.indexOf('{'),b=t.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(t.slice(a,b+1))}catch{}}throw new Error('The AI returned text that is not valid JSON. Try again.')}
+async function httpJSON(url,opt){let r;try{r=await fetch(url,opt)}catch(e){const host=url.split('/')[2];
+    if(/^https?:/.test(location.protocol)===false&&location.protocol!=='file:')throw new Error('This page is running inside a preview that blocks outside connections. Open the file in Safari or Chrome (or host it on GitHub Pages) and try again.');
+    throw new Error(`Could not reach ${host} (${e&&e.message||'network error'}). Check: 1) you opened ZeroCut in a normal browser tab, not an in-app preview, 2) internet is on and no VPN, ad blocker or Private Relay is blocking ${host}, 3) the key in Settings has no spaces or odd characters.`)}
+  if(!r.ok){let b='';try{b=(await r.text()).slice(0,300)}catch{}throw new Error(`HTTP ${r.status} from ${url.split('/')[2]}. ${b}`)}return r.json()}
+async function llm(system,user){
+  if(S.textProv==='gemini'){
+    if(!S.gemKey)throw new Error('Add your Gemini API key in Settings (free at aistudio.google.com).');
+    const j=await httpJSON(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.gemModel)}:generateContent?key=${encodeURIComponent(S.gemKey.replace(/[^\x21-\x7e]/g,''))}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:user}]}],generationConfig:{responseMimeType:'application/json',temperature:.9}})});
+    const g=parseJSON(j.candidates?.[0]?.content?.parts?.map(x=>x.text).join('')||'');mark('groq',true,'gemini');return g;
+  }
+  if(!S.groqKey)throw new Error('Add your Groq API key in Settings (free at console.groq.com).');
+  const j=await httpJSON('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.groqKey.replace(/[^\x21-\x7e]/g,'')},body:JSON.stringify({model:S.groqModel,messages:[{role:'system',content:system},{role:'user',content:user}],response_format:{type:'json_object'},temperature:.9})});
+  const o=parseJSON(j.choices?.[0]?.message?.content||'');mark('groq',true,'groq');return o;
+}
+
+/* ---------------- characters & project state ---------------- */
+let CHARS=[],P=null;
+const STYLES={cinematic:'cinematic film look, dramatic lighting, shallow depth of field, realistic motion',real:'photorealistic, natural lighting, handheld camera feel, realistic motion','3d':'3D animated movie style, soft global illumination, expressive characters, smooth animation',cartoon:'2D cartoon animation, bold colors, clean outlines, lively character animation'};
+const clipSec=()=>+UI.clipSec||5;
+const wps=lang=>lang==='sq'?2.0:2.4;
+function newProject(idea){return{id:uid(),title:idea.slice(0,60),idea,lang:UI.lang,subLang:UI.sub,gender:UI.gender,duration:+UI.dur,style:UI.style,clipSec:clipSec(),charIds:[...UI.chars],scenes:[],final:null,created:Date.now(),updated:Date.now()}}
+async function saveProject(){if(!P)return;P.updated=Date.now();try{await dbPut('projects',P)}catch(e){toast('Could not save to browser storage: '+e.message,'err')}}
+
+/* ---------------- story generation + translation ---------------- */
+function storyPrompt(p,chars){
+  const N=Math.max(2,Math.round(p.duration/p.clipSec)),words=Math.round(wps(p.lang)*p.clipSec);
+  const cl=chars.length?`Recurring characters (use these exact names in "character", or null):\n${chars.map(c=>`- ${c.name}: ${c.desc}`).join('\n')}\n`:'No named recurring characters.\n';
+  const albanian=p.lang==='sq'?' Write natural, fluent spoken Albanian (shqip) as a native speaker would say it. Avoid word-for-word translation phrasing.':'';
+  return{N,system:'You are a viral short-form video writer. Reply with one JSON object only.',
+   user:`Create a ${p.duration}-second vertical video (TikTok / Reels / Shorts) about: "${p.idea}".
+Narration language: ${LANG[p.lang]}.${albanian}
+Use exactly ${N} scenes. Each scene is ONE continuous ${p.clipSec}-second shot with about ${words} spoken words in total, split into 1 or 2 short lines (one sentence per line). Scene 1 is a hook that stops the scroll. The last scene is the payoff or a call to action. Plain spoken text, no emojis, no scene labels.
+${cl}Visual style: ${STYLES[p.style]}.
+For every scene write "video_prompt" in ENGLISH: one concrete shot (subject, action, setting, camera) in at most 45 words. Mention the character by name if present. No on-screen text.
+"sfx" is one of: none, whoosh, pop, ding, hit.
+JSON: {"title":"...","scenes":[{"lines":["..."],"character":null,"video_prompt":"...","sfx":"none"}]}`};
+}
+async function translateLines(lines,target){
+  if(!lines.length)return[];
+  const j=await llm('You are a professional English-Albanian translator for social video. Natural, idiomatic, short spoken sentences. Reply with one JSON object only.',
+   `Translate each line to ${LANG[target]}. Keep the same meaning, tone and order, keep proper names, and return exactly ${lines.length} lines.\nJSON: {"lines":[...]}\nINPUT:\n${JSON.stringify(lines)}`);
+  const out=(j.lines||[]).map(String);if(out.length!==lines.length)throw new Error(`Translation returned ${out.length} lines, expected ${lines.length}. Try again.`);return out}
+async function generateStory(p){
+  const chars=p.charIds.map(id=>CHARS.find(c=>c.id===id)).filter(Boolean);
+  const {N,system,user}=storyPrompt(p,chars);
+  const j=await llm(system,user);
+  const sc=(j.scenes||[]).filter(s=>s&&Array.isArray(s.lines)&&s.lines.length);
+  if(!sc.length)throw new Error('The AI returned no scenes. Try again.');
+  p.title=j.title||p.title;
+  p.scenes=sc.slice(0,N+2).map(s=>({id:uid(),lines:s.lines.map(v=>({voice:String(v).trim(),sub:''})),prompt:String(s.video_prompt||'').trim(),charName:s.character&&chars.find(c=>c.name.toLowerCase()===String(s.character).toLowerCase())?chars.find(c=>c.name.toLowerCase()===String(s.character).toLowerCase()).name:null,sfx:['none','whoosh','pop','ding','hit'].includes(s.sfx)?s.sfx:'none',clip:null,audio:null}));
+  await fillSubs(p);
+}
+async function fillSubs(p){
+  const all=p.scenes.flatMap(s=>s.lines);
+  if(p.subLang==='off'){all.forEach(l=>l.sub='');return}
+  if(p.subLang===p.lang){all.forEach(l=>l.sub=l.voice);return}
+  const tr=await translateLines(all.map(l=>l.voice),p.subLang);all.forEach((l,i)=>l.sub=tr[i]);
+}
+async function translateProject(target){
+  // translate narration to the other language and switch voice language; subtitles follow
+  const all=P.scenes.flatMap(s=>s.lines);
+  const tr=await translateLines(all.map(l=>l.voice),target);
+  all.forEach((l,i)=>l.voice=tr[i]);P.lang=target;
+  P.scenes.forEach(s=>s.audio=null);
+  await fillSubs(P);
+}
+function clipPrompt(p,sc){
+  const ch=sc.charName&&CHARS.find(c=>c.name===sc.charName);
+  return `${STYLES[p.style]}. ${ch?ch.desc+'. ':''}${sc.prompt}. Vertical 9:16 framing, smooth natural motion, no text or captions.`;
+}
+
+/* ---------------- audio utils ---------------- */
+let _ac=null;const AC=()=>_ac||(_ac=new (window.AudioContext||window.webkitAudioContext)());
+function wavBlob(buf){const n=buf.length,sr=buf.sampleRate,ch=buf.getChannelData(0),dv=new DataView(new ArrayBuffer(44+n*2));const w=(o,s)=>{for(let i=0;i<s.length;i++)dv.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr*2,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const v=clamp(ch[i],-1,1);dv.setInt16(44+i*2,v<0?v*0x8000:v*0x7fff,true)}return new Blob([dv],{type:'audio/wav'})}
+const decodeBlob=async b=>AC().decodeAudioData(await b.arrayBuffer());
+function speechSpan(buf){const d=buf.getChannelData(0),sr=buf.sampleRate,win=Math.floor(sr*.02);let a=-1,b=0;for(let i=0;i+win<=d.length;i+=win){let m=0;for(let k=0;k<win;k++)m=Math.max(m,Math.abs(d[i+k]));if(m>.02){if(a<0)a=i/sr;b=(i+win)/sr}}return a<0?[0,buf.duration]:[a,b]}
+
+/* ---------------- voices ---------------- */
+const KVOICE={f:'af_heart',m:'am_michael'},AZV={sq:{f:'sq-AL-AnilaNeural',m:'sq-AL-IlirNeural'},en:{f:'en-US-AvaNeural',m:'en-US-AndrewNeural'}};
+let kokoro=null;
+function busyBar(msg,pct){$('#runCard').hidden=false;if(msg!=null)setMsg(msg,'');if(pct!=null)$('#barI').style.width=pct+'%'}
+async function loadKokoro(){if(kokoro)return kokoro;busyBar('Loading the English voice model (about 90 MB, once)…',2);
+  try{const m=await import('https://cdn.jsdelivr.net/npm/kokoro-js/+esm');kokoro=await m.KokoroTTS.from_pretrained('onnx-community/Kokoro-82M-v1.0-ONNX',{dtype:'q8',device:'wasm',progress_callback:p=>{if(p&&p.status==='progress'&&p.progress!=null)busyBar(`English voice model: ${Math.round(p.progress)}%`,p.progress)}})}
+  catch(e){kokoro=null;throw new Error('Could not load the Kokoro voice (CDN blocked, or this browser lacks WebAssembly): '+e.message)}return kokoro}
+async function kokoroLine(text,gender){const t=await loadKokoro();const a=await t.generate(text,{voice:KVOICE[gender]});const b=AC().createBuffer(1,a.audio.length,a.sampling_rate);b.copyToChannel(a.audio,0);mark('kokoro',true);return{buf:b,words:null}}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Failed to load '+src));document.head.appendChild(s)})}
+async function azureSDK(){if(window.SpeechSDK)return window.SpeechSDK;
+  const urls=['https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.40.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js','https://unpkg.com/microsoft-cognitiveservices-speech-sdk@1.40.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js'];
+  let err;for(const u of urls){try{await loadScript(u);if(window.SpeechSDK)return window.SpeechSDK}catch(e){err=e}}throw err||new Error('Azure Speech SDK did not load.')}
+async function azureLine(text,lang,gender){
+  if(!S.azKey||!S.azRegion)throw new Error('Add your Azure Speech key and region in Settings for '+LANG[lang]+' AI voices, or use your own recording (Advanced → Voice source).');
+  const SDK=await azureSDK();const cfg=SDK.SpeechConfig.fromSubscriptionKey(S.azKey.trim(),S.azRegion.trim());cfg.speechSynthesisOutputFormat=SDK.SpeechSynthesisOutputFormat.Audio24Khz96KBitRateMonoMp3;
+  const voice=AZV[lang][gender],loc=lang==='sq'?'sq-AL':'en-US';
+  const syn=new SDK.SpeechSynthesizer(cfg,null);const words=[];syn.wordBoundary=(s,e)=>{words.push({w:e.text,start:e.audioOffset/1e7})};
+  const xml=String(text).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const ssml=`<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${loc}"><voice name="${voice}">${xml}</voice></speak>`;
+  const data=await new Promise((res,rej)=>syn.speakSsmlAsync(ssml,r=>{syn.close();r.reason===SDK.ResultReason.SynthesizingAudioCompleted?res(r.audioData):rej(new Error(r.errorDetails||'Azure speech failed. Check key and region.'))},e=>{syn.close();rej(new Error(String(e)))}));
+  const buf=await AC().decodeAudioData(data.slice(0));return{buf,words}}
+async function synthLine(text,lang,gender){
+  if(lang==='sq')return azureLine(text,'sq',gender);
+  if(UI.enEngine==='azure')return azureLine(text,'en',gender);
+  return kokoroLine(text,gender)}
+async function ensureVoices(p,upd){
+  const todo=p.scenes.filter(s=>!s.audio);
+  if(UI.voiceMode==='own'){if(todo.length)throw waitErr(`Add your own voice for ${todo.length} scene(s): use Record or Upload on each scene, then press the button again.`);return}
+  for(let i=0;i<todo.length;i++){const s=todo[i];upd(`Voice ${i+1}/${todo.length}`,i/todo.length);
+    const lines=[];for(const l of s.lines){const r=await synthLine(l.voice,p.lang,p.gender);lines.push({blob:wavBlob(r.buf),duration:r.buf.duration,words:r.words})}
+    s.audio={own:false,lines};await saveProject()}}
+const waitErr=m=>Object.assign(new Error(m),{code:'WAIT'});
+
+/* ---------------- clips: Hugging Face Space + import ---------------- */
+function videoMeta(blob){return new Promise((res,rej)=>{const v=document.createElement('video');v.preload='metadata';v.muted=true;v.onloadedmetadata=()=>{const o={duration:v.duration,w:v.videoWidth,h:v.videoHeight};URL.revokeObjectURL(v.src);res(o)};v.onerror=()=>{URL.revokeObjectURL(v.src);rej(new Error('This file is not a video this browser can read.'))};v.src=URL.createObjectURL(blob)})}
+async function importClip(sc,file){const m=await videoMeta(file);if(!isFinite(m.duration)||m.duration<.5)throw new Error('Clip is too short or unreadable.');sc.clip={blob:file,duration:m.duration,w:m.w,h:m.h,source:'import'};await saveProject()}
+function fillTpl(o,vars){if(typeof o==='string'){if(o==='{{prompt}}')return vars.prompt;if(o==='{{duration}}')return vars.duration;if(o==='{{frames}}')return vars.frames;if(o==='{{image}}')return vars.image;return o}if(Array.isArray(o))return o.map(x=>fillTpl(x,vars));if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=fillTpl(o[k],vars);return r}return o}
+const PROFILES={smikke:{prompt:'{{prompt}}',image:'{{image}}',width:576,height:1024,num_frames:'{{frames}}',num_inference_steps:35,guidance_scale:5,seed:-1},ltx2:{input_image:'{{image}}',prompt:'{{prompt}}',duration:'{{duration}}',enhance_prompt:true,randomize_seed:true,height:832,width:480},wan22:{input_image:'{{image}}',prompt:'{{prompt}}',duration_seconds:'{{duration}}',randomize_seed:true}};
+async function hfClient(){
+  if(!S.hfToken||!S.hfSpace)throw new Error('Add your Hugging Face token and Space ID in Settings, or import clips instead.');
+  const m=await import('https://cdn.jsdelivr.net/npm/@gradio/client@1/+esm');
+  const app=await m.Client.connect(S.hfSpace.trim(),{hf_token:S.hfToken.trim()});return{app,handle_file:m.handle_file}}
+async function hfGenerate(p,sc){
+  const {app,handle_file}=await hfClient();
+  let image=null;const ch=sc.charName&&CHARS.find(c=>c.name===sc.charName);
+  if(UI.charMode==='image'&&ch&&ch.img)image=handle_file(ch.img);
+  const tpl=S.hfProfile==='custom'?JSON.parse(S.hfCustom):PROFILES[S.hfProfile];
+  const payload=fillTpl(tpl,{prompt:clipPrompt(p,sc),duration:clamp(p.clipSec,2,5),frames:clamp(Math.round(p.clipSec),1,6)*24+1,image});
+  let res;try{res=await app.predict(S.hfEndpoint.trim()||'/generate_video',payload)}catch(e){const msg=(e&&(e.message||e.detail||JSON.stringify(e)))||String(e);
+    if(/quota|exceeded|queue|GPU/i.test(msg))throw Object.assign(new Error('Hugging Face GPU quota is used up for now (free accounts get a few minutes per day). Your finished clips are saved. Try again later or import clips. Details: '+msg),{code:'QUOTA'});
+    throw new Error('Hugging Face Space error: '+msg)}
+  const items=(res&&res.data)||[];let url=null;
+  const find=o=>{if(!o||url)return;if(typeof o==='string'&&/^https?:/.test(o)&&/\.(mp4|webm|mov)(\?|$)/i.test(o))url=o;else if(typeof o==='object'){if(o.video)find(o.video);else if(o.url&&/\.(mp4|webm|mov)/i.test(o.url+(o.path||'')))url=o.url;else Object.values(o).forEach(find)}};
+  items.forEach(find);if(!url)throw new Error('The Space returned no video file. Open Settings → "Test connection" to see its outputs.');
+  const r=await fetch(url,{headers:{Authorization:'Bearer '+S.hfToken.trim()}});if(!r.ok)throw new Error('Could not download the generated clip (HTTP '+r.status+').');
+  const blob=await r.blob(),m=await videoMeta(blob);sc.clip={blob,duration:m.duration,w:m.w,h:m.h,source:'hf'};mark('hf',true,'real clip generated');await saveProject()}
+async function ensureClips(p,upd,limit=Infinity){
+  const missing=p.scenes.map((s,i)=>({s,i})).filter(x=>!x.s.clip);
+  if(!missing.length)return;
+  if(!S.hfToken||!S.hfSpace)throw waitErr(`${missing.length} scene(s) still need a clip (${missing.map(x=>x.i+1).join(', ')}). Use "Copy prompt" and import a clip for each, or add a Hugging Face token and Space in Settings.`);
+  let n=0;for(const x of missing){if(n++>=limit)break;upd(`Generating clip ${n}/${Math.min(missing.length,limit)} (scene ${x.i+1})…`,(n-1)/Math.min(missing.length,limit));
+    try{await hfGenerate(p,x.s);renderScenes()}catch(e){if(e.code==='QUOTA')throw waitErr(e.message);throw e}}}
+
+/* ---------------- timeline, subtitles ---------------- */
+const splitWords=s=>String(s||'').trim().split(/\s+/).filter(Boolean);
+function chunkWords(ws){const g=[];let cur=[],ch=0;for(const w of ws){cur.push(w);ch+=w.w.length+1;if(cur.length>=4||ch>=24||/[.!?…]$/.test(w.w)){g.push(cur);cur=[];ch=0}}if(cur.length)g.push(cur);return g}
+function lineSubEvents(subText,t0,dur,azWords){
+  const ws=splitWords(subText);if(!ws.length)return[];let times=null;
+  if(azWords&&azWords.length){const a=azWords.filter(x=>/[\p{L}\p{N}]/u.test(x.w));if(a.length===ws.length)times=a.map(x=>t0+x.start)}
+  if(!times){const tot=ws.reduce((n,w)=>n+w.length+1,0);let acc=0;times=ws.map(w=>{const s=t0+acc/tot*dur;acc+=w.length+1;return s})}
+  const words=ws.map((w,i)=>({w,s:times[i],e:i+1<ws.length?times[i+1]:t0+dur}));
+  return chunkWords(words).map(g=>({start:g[0].s,end:g[g.length-1].e,words:g}));
+}
+function buildTimeline(p,decoded){
+  // decoded: Map(scene.id -> [AudioBuffer])  (may be empty for tests that only need timing)
+  let t=0;const GAP=.15,LEAD=.12,TAIL=.3;const scenes=p.scenes.map(sc=>{
+    const clipD=sc.clip?sc.clip.duration:p.clipSec;const lines=[];let off=LEAD,subs=[];
+    if(sc.audio&&sc.audio.own){const a=sc.audio.lines[0],span=a.span||[0,a.duration],total=Math.max(.2,span[1]-span[0]);
+      const txt=sc.lines.map(l=>l.sub),chars=sc.lines.reduce((n,l)=>n+l.sub.length+1,0)||1;let acc=0;
+      sc.lines.forEach((l,i)=>{const d=total*(l.sub.length+1)/chars;subs.push(...lineSubEvents(l.sub,LEAD+span[0]-0+acc,d,null));acc+=d});
+      lines.push({idx:0,t0:LEAD,dur:a.duration});off=LEAD+a.duration;
+    }else if(sc.audio){sc.audio.lines.forEach((a,i)=>{const l=sc.lines[i];const same=p.subLang===p.lang;subs.push(...lineSubEvents(l?l.sub:'',off,a.duration,same?a.words:null));lines.push({idx:i,t0:off,dur:a.duration});off+=a.duration+GAP});off-=GAP}
+    const dur=Math.max(clipD,off+TAIL);const e={start:t,dur,clipD,lines,subs,sfx:sc.sfx};t+=dur;return e});
+  return{scenes,total:t}}
+const FONT=px=>`800 ${px}px Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif`;
+function drawSubs(c,W,H,subs,t){
+  let ev=null;for(const e of subs)if(t>=e.start-.02)ev=e;if(!ev||t>ev.end+.35)return;
+  const fs=Math.round(64*W/1080);c.save();c.font=FONT(fs);c.textBaseline='middle';c.textAlign='left';
+  const tx=ev.words.map(x=>x.w),sp=c.measureText(' ').width,ww=tx.map(x=>c.measureText(x).width),maxW=W*.86,lines=[];let line=[],lw=0;
+  tx.forEach((x,i)=>{const add=(line.length?sp:0)+ww[i];if(lw+add>maxW&&line.length){lines.push({ids:line,w:lw});line=[];lw=0}lw+=(line.length?sp:0)+ww[i];line.push(i)});if(line.length)lines.push({ids:line,w:lw});
+  let act=-1;ev.words.forEach((x,i)=>{if(t>=x.s)act=i});const lh=fs*1.3,y0=H*.72-lines.length*lh/2;
+  lines.forEach((l,li)=>{let x=(W-l.w)/2;const y=y0+li*lh+lh/2;l.ids.forEach(i=>{c.lineWidth=fs*.2;c.lineJoin='round';c.strokeStyle='rgba(0,0,0,.92)';c.strokeText(tx[i],x,y);c.fillStyle=i===act?'#ffd84d':'#fff';c.fillText(tx[i],x,y);x+=ww[i]+sp})});c.restore()}
+function drawCover(c,v,W,H){const vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return;const s=Math.max(W/vw,H/vh),sw=W/s,sh=H/s;c.drawImage(v,(vw-sw)/2,(vh-sh)/2,sw,sh,0,0,W,H)}
+
+/* ---------------- synthesized music & sfx ---------------- */
+const midi=n=>440*Math.pow(2,(n-69)/12);
+function noiseBuf(oc,sec){const b=oc.createBuffer(1,Math.ceil(oc.sampleRate*sec),oc.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+const MOODS={calm:{bpm:72,root:57,prog:[[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]],arp:'triangle',drums:0,pad:'sine'},lofi:{bpm:78,root:60,prog:[[2,5,9,12],[7,11,14,17],[0,4,7,11],[9,12,16,19]],arp:'triangle',drums:1,pad:'triangle',swing:1},upbeat:{bpm:118,root:60,prog:[[0,4,7],[7,11,14],[9,12,16],[5,9,12]],arp:'square',drums:2,pad:'triangle'},epic:{bpm:88,root:50,prog:[[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]],arp:'sawtooth',drums:3,pad:'sawtooth'},mystery:{bpm:76,root:52,prog:[[0,3,6],[1,4,8],[-2,1,4],[-1,3,6]],arp:'sine',drums:0,pad:'sine'}};
+async function makeMusic(mood,sec){const sr=44100,M=MOODS[mood];sec=Math.ceil(clamp(sec,8,200));const oc=new OfflineAudioContext(2,sr*sec,sr),master=oc.createGain(),comp=oc.createDynamicsCompressor();master.connect(comp);comp.connect(oc.destination);
+  master.gain.setValueAtTime(0,0);master.gain.linearRampToValueAtTime(.6,.8);master.gain.setValueAtTime(.6,Math.max(1,sec-2));master.gain.linearRampToValueAtTime(0,sec);
+  const nz=noiseBuf(oc,1),beat=60/M.bpm,bars=Math.ceil(sec/(beat*4));
+  const env=(g,t,a,pk,end)=>{g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,end)};
+  const osc=(type,f,t,len,pk,a,filt)=>{const o=oc.createOscillator(),g=oc.createGain();o.type=type;o.frequency.value=f;let n=o;if(filt){const fl=oc.createBiquadFilter();fl.type='lowpass';fl.frequency.value=filt;o.connect(fl);n=fl}n.connect(g);g.connect(master);env(g,t,a,pk,t+len);o.start(t);o.stop(t+len+.05)};
+  const noise=(t,len,pk,ft,fv)=>{const s=oc.createBufferSource();s.buffer=nz;const fl=oc.createBiquadFilter();fl.type=ft;fl.frequency.value=fv;const g=oc.createGain();s.connect(fl);fl.connect(g);g.connect(master);env(g,t,.002,pk,t+len);s.start(t,Math.random()*.5);s.stop(t+len+.02)};
+  const kick=t=>{const o=oc.createOscillator(),g=oc.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+.12);o.connect(g);g.connect(master);env(g,t,.003,.9,t+.32);o.start(t);o.stop(t+.35)};
+  const snare=t=>{noise(t,.16,.32,'highpass',1500);osc('triangle',190,t,.1,.25,.002)},hat=(t,p)=>noise(t,.05,p,'highpass',7500);
+  for(let b=0;b<bars;b++){const t0=b*beat*4,ch=M.prog[b%4];
+    ch.forEach(n=>{const f=midi(M.root+n);osc(M.pad,f,t0,beat*4,(M.pad==='sawtooth'?.035:.05)/Math.sqrt(ch.length)*1.6,.5,M.pad==='sawtooth'?900:2200);osc(M.pad,f*1.004,t0,beat*4,.02,.6,1800)});
+    const bass=midi(M.root+ch[0]-12);for(let k=0;k<4;k++)if(M.drums>=2||k%2===0)osc('sine',bass,t0+k*beat,beat*.9,.35,.01);
+    for(let k=0;k<8;k++){const n=ch[k%ch.length]+((k>>2)&1?12:0)+12;osc(M.arp,midi(M.root+n),t0+k*beat/2,.4,M.arp==='sawtooth'?.04:.06,.005,M.arp==='square'?2600:3500)}
+    if(M.drums>=1)for(let k=0;k<4;k++){const t=t0+k*beat;if(k%2===0||M.drums===2)kick(t);if(k%2===1)snare(t);hat(t,.1);hat(t+beat/2+(M.swing?beat*.09:0),.07)}
+    if(M.drums===3){kick(t0);osc('sine',70,t0,1.2,.5,.005)}}
+  return oc.startRendering()}
+const sfxCache={};
+async function renderSfx(name){if(sfxCache[name])return sfxCache[name];const sr=44100,D={whoosh:1,pop:.3,ding:1.4,hit:1}[name];if(!D)return null;
+  const oc=new OfflineAudioContext(1,Math.ceil(sr*D),sr),out=oc.createGain();out.connect(oc.destination);const nzs=()=>{const s=oc.createBufferSource();s.buffer=noiseBuf(oc,D);return s};
+  if(name==='whoosh'){const s=nzs(),f=oc.createBiquadFilter();f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(200,0);f.frequency.linearRampToValueAtTime(4000,.5);f.frequency.exponentialRampToValueAtTime(500,1);s.connect(f);f.connect(out);out.gain.setValueAtTime(0,0);out.gain.linearRampToValueAtTime(.8,.35);out.gain.linearRampToValueAtTime(0,1);s.start()}
+  if(name==='pop'){const o=oc.createOscillator();o.frequency.setValueAtTime(700,0);o.frequency.exponentialRampToValueAtTime(120,.12);o.connect(out);out.gain.setValueAtTime(.9,0);out.gain.exponentialRampToValueAtTime(.001,.28);o.start()}
+  if(name==='ding'){[[1318.5,.5],[2637,.25],[3951,.1]].forEach(([f,a])=>{const o=oc.createOscillator(),g=oc.createGain();o.frequency.value=f;g.gain.setValueAtTime(a,0);g.gain.exponentialRampToValueAtTime(.001,1.3);o.connect(g);g.connect(out);o.start()})}
+  if(name==='hit'){const o=oc.createOscillator(),g=oc.createGain();o.frequency.setValueAtTime(120,0);o.frequency.exponentialRampToValueAtTime(35,.5);g.gain.setValueAtTime(1,0);g.gain.exponentialRampToValueAtTime(.001,.9);o.connect(g);g.connect(out);o.start()}
+  return sfxCache[name]=await oc.startRendering()}
+
+/* ---------------- render: real clips + voice + subtitles + music -> MP4 ---------------- */
+function pickMime(){const c=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];return c.find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||''}
+async function renderProject(p,onProg){
+  const missing=p.scenes.map((s,i)=>s.clip?null:i+1).filter(Boolean);if(missing.length)throw waitErr('Cannot render: scenes without a real video clip: '+missing.join(', ')+'.');
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream)throw new Error('This browser cannot record video. Use Chrome, Edge or Safari 15+.');
+  const ctx=AC();await ctx.resume();
+  const dec=new Map();for(const s of p.scenes)dec.set(s.id,s.audio?await Promise.all(s.audio.lines.map(a=>decodeBlob(a.blob))):[]);
+  for(const s of p.scenes)if(s.audio&&s.audio.own&&!s.audio.lines[0].span)s.audio.lines[0].span=speechSpan(dec.get(s.id)[0]);
+  const tl=buildTimeline(p),total=tl.total+.2;
+  const vids=await Promise.all(p.scenes.map(s=>new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.loop=true;v.preload='auto';v.src=URL.createObjectURL(s.clip.blob);v.onloadeddata=()=>res(v);v.onerror=()=>rej(new Error('A clip could not be decoded by this browser.'))})));
+  let music=null;if(UI.mood!=='none'){onProg('Composing music…',.05);music=await makeMusic(UI.mood,total+2)}
+  const sfxB={};for(const s of p.scenes)if(s.sfx&&s.sfx!=='none')sfxB[s.sfx]=await renderSfx(s.sfx);
+  const W=+UI.res,H=Math.round(W*16/9),cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  const dest=ctx.createMediaStreamDestination(),stream=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const mime=pickMime(),mr=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:W>=1080?8e6:5e6,audioBitsPerSecond:192e3}:undefined),chunks=[];
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const done=new Promise(r=>mr.onstop=r);
+  const when=ctx.currentTime+.4,nodes=[];
+  if(music){const g=ctx.createGain(),base=UI.musVol/100;g.connect(dest);g.gain.setValueAtTime(base,when);const src=ctx.createBufferSource();src.buffer=music;src.connect(g);
+    tl.scenes.forEach(e=>e.lines.forEach(l=>{const a=when+e.start+l.t0,b=a+l.dur;g.gain.setTargetAtTime(base*.3,a-.05,.1);g.gain.setTargetAtTime(base,b+.05,.3)}));src.start(when);nodes.push(src)}
+  tl.scenes.forEach((e,i)=>{const bufs=dec.get(p.scenes[i].id);e.lines.forEach(l=>{const s=ctx.createBufferSource();s.buffer=bufs[l.idx];s.connect(dest);s.start(when+e.start+l.t0);nodes.push(s)});
+    const sb=sfxB[e.sfx];if(sb){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=.8;s.buffer=sb;s.connect(g);g.connect(dest);s.start(when+e.start);nodes.push(s)}});
+  const allSubs=tl.scenes.map(e=>e.subs.map(x=>({start:x.start+e.start,end:x.end+e.start,words:x.words.map(w=>({w:w.w,s:w.s+e.start,e:w.e+e.start}))}))).flat();
+  c.fillStyle='#000';c.fillRect(0,0,W,H);mr.start(500);
+  let cur=-1;const showSubs=p.subLang!=='off';
+  await new Promise(res=>{const f=()=>{const t=Math.max(0,ctx.currentTime-when);let i=tl.scenes.findIndex(e=>t>=e.start&&t<e.start+e.dur);if(i<0)i=tl.scenes.length-1;
+    if(i!==cur){if(cur>=0)vids[cur].pause();cur=i;vids[i].currentTime=0;vids[i].play().catch(()=>{})}
+    c.fillStyle='#000';c.fillRect(0,0,W,H);drawCover(c,vids[i],W,H);const lt=t-tl.scenes[i].start;if(lt<.18){c.fillStyle=`rgba(0,0,0,${1-lt/.18})`;c.fillRect(0,0,W,H)}
+    if(showSubs)drawSubs(c,W,H,allSubs,t);onProg(`Recording ${t.toFixed(1)}s / ${total.toFixed(1)}s (keep this tab open)`,.1+.9*Math.min(1,t/total));
+    if(t>=total){res();return}requestAnimationFrame(f)};f()});
+  nodes.forEach(n=>{try{n.stop()}catch{}});vids.forEach(v=>{v.pause();URL.revokeObjectURL(v.src)});mr.stop();await done;
+  const type=(mr.mimeType||mime||'video/webm').split(';')[0];return{blob:new Blob(chunks,{type}),type,duration:total,W,H}}
+
+/* ---------------- pipeline UI ---------------- */
+let running=false;
+function setMsg(t,k){const m=$('#msg');m.textContent=t;m.className=k||''}
+function setStep(name,state){$$('#steps .st').forEach(s=>{if(s.dataset.s===name){s.classList.remove('act','done','bad');if(state)s.classList.add(state)}})}
+function resetSteps(){$$('#steps .st').forEach(s=>s.classList.remove('act','done','bad'));$('#barI').style.width='0'}
+function lockUI(b){running=b;$('#btnCreate').disabled=b;$('#btnGo').disabled=b;$('#btnMissing').disabled=b}
+async function runFrom(stage){ // stage: 'voice' resumes the pipeline (voice -> clips -> render)
+  if(running)return;lockUI(true);$('#runCard').hidden=false;
+  try{await AC().resume();
+    setStep('story','done');setStep('voice','act');
+    await ensureVoices(P,(m,f)=>{setMsg(m);$('#barI').style.width=(10+f*20)+'%'});setStep('voice','done');renderScenes();
+    setStep('clips','act');await ensureClips(P,(m,f)=>{setMsg(m);$('#barI').style.width=(30+f*40)+'%'});setStep('clips','done');renderScenes();
+    setStep('render','act');const r=await renderProject(P,(m,f)=>{setMsg(m);$('#barI').style.width=(70+f*30)+'%'});
+    P.final={blob:r.blob,type:r.type,duration:r.duration,W:r.W,H:r.H,made:Date.now()};mark('render',true);await saveProject();setStep('render','done');$('#barI').style.width='100%';showFinal();
+    setMsg('Done. Your video is ready below. Subtitle sync is built from the exact audio timing; still, watch the whole video once before posting.','ok');
+  }catch(e){
+    if(e.code==='WAIT'||e.code==='QUOTA'){setMsg(e.message,'warn');['voice','clips','render'].forEach(s=>{const el=$(`#steps [data-s=${s}]`);if(el.classList.contains('act'))el.classList.remove('act')})}
+    else{setMsg(e.message,'err');const a=$('#steps .st.act');if(a){a.classList.remove('act');a.classList.add('bad')}}
+    await saveProject();renderScenes();
+  }finally{lockUI(false)}}
+async function createVideo(){
+  const idea=$('#idea').value.trim();if(!idea)return toast('Write your video idea first.','err');if(running)return;
+  if(needAzure()){$('#runCard').hidden=false;resetSteps();setMsg('Azure Speech key and region are required for this voice. Add them in Settings, or choose "My own recording or upload" in Advanced settings.','err');return}
+  lockUI(true);resetSteps();$('#runCard').hidden=false;$('#steps').hidden=UI.engine==='colab';$('#final').hidden=true;setStep('story','act');
+  try{
+    P=newProject(idea);setMsg('Writing your story'+(UI.sub!=='off'&&UI.sub!==UI.lang?' and translating the subtitles':'')+'…');$('#barI').style.width='6%';
+    await generateStory(P);await saveProject();setStep('story','done');$('#barI').style.width='10%';showProject();
+    if(UI.engine==='colab'){$('#barI').style.width='100%';setMsg('Story ready. Read and edit the narration and subtitles below (Albanian especially), then send the job to Colab. Nothing has been generated yet: voice, AI clips and editing happen in Colab.','ok');lockUI(false);$('#colabCard').scrollIntoView({behavior:'smooth',block:'start'});return}
+    if(UI.review){setMsg('Story ready. Read and edit it (Albanian especially), then press "Generate clips & render video". Clips use scarce free quota, so nothing more runs until you confirm.','ok');lockUI(false);return}
+    lockUI(false);await runFrom();
+  }catch(e){setMsg(e.message,'err');const a=$('#steps .st.act');if(a){a.classList.remove('act');a.classList.add('bad')}lockUI(false)}}
+
+/* ---------------- project view ---------------- */
+function showProject(){$('#projCard').hidden=false;$('#pTitleIn').value=P.title;$('#pTitle').textContent=P.title;$('#pMeta').textContent=`${LANG[P.lang]} voice · subtitles: ${P.subLang==='off'?'off':LANG[P.subLang]} · ${P.duration}s target · ${P.scenes.length} scenes`;
+  const other=P.lang==='en'?'sq':'en';$('#btnTrans').textContent='Translate to '+LANG[other];$('#btnTrans').dataset.t=other;renderScenes();showFinal();showColab()}
+function showFinal(){const f=$('#final');if(!P||!P.final){f.hidden=true;return}f.hidden=false;if(f._url)URL.revokeObjectURL(f._url);f._url=URL.createObjectURL(P.final.blob);$('#finalV').src=f._url;const ext=P.final.type.includes('mp4')?'mp4':'webm';const a=$('#dl');a.href=f._url;a.download=(P.title||'zerocut').replace(/[^\p{L}\p{N} _-]/gu,'').trim().replace(/\s+/g,'-').slice(0,50)+'.'+ext;a.textContent='⬇ Download '+ext.toUpperCase();$('#finalInfo').textContent=`${P.final.W}×${P.final.H} · ${P.final.duration.toFixed(1)}s · ${(P.final.blob.size/1048576).toFixed(1)} MB`+(ext==='webm'?' · this browser made WebM, not MP4':'')}
+function renderScenes(){
+  if(!P)return;const el=$('#scenes');el.querySelectorAll('video').forEach(v=>{if(v._u)URL.revokeObjectURL(v._u)});
+  el.innerHTML=P.scenes.map((s,i)=>`<article class="card scene" data-id="${s.id}"><div class="sthumb"><span class="n">${i+1}</span>${s.clip?'':(UI.engine==='colab'?'<span>made in Colab</span>':'<span>no clip yet</span>')}</div>
+  <div class="lines">
+    ${s.lines.map((l,k)=>`<div class="line"><label class="f"><span class="cap">Voice · ${LANG[P.lang]}</span><textarea data-k="voice" data-i="${k}" rows="2">${esc(l.voice)}</textarea></label>${P.subLang==='off'?'<div></div>':`<label class="f"><span class="cap">Subtitle · ${LANG[P.subLang]}</span><textarea data-k="sub" data-i="${k}" rows="2">${esc(l.sub)}</textarea></label>`}</div>`).join('')}
+    <label class="f"><span class="cap">Video prompt (English)${s.charName?' · character: '+esc(s.charName):''}</span><textarea data-k="prompt" rows="3">${esc(s.prompt)}</textarea></label>
+    ${UI.engine==='colab'?'':`<div class="row"><span class="badge ${s.clip?'ok':'warn'}">${s.clip?`clip ${s.clip.duration.toFixed(1)}s · ${s.clip.source==='hf'?'AI generated':'imported'}`:'needs a clip'}</span><span class="badge ${s.audio?'ok':''}">${s.audio?(s.audio.own?'own voice':'voice ready'):'no voice yet'}</span></div>`}
+    <div class="acts"><button class="btn sm" data-a="copy">Copy prompt</button>${UI.engine==='colab'?'':`<button class="btn sm" data-a="import">Import clip</button><button class="btn sm pri" data-a="gen">Generate clip</button>${UI.voiceMode==='own'?'<button class="btn sm" data-a="rec">🎙 Record</button><button class="btn sm" data-a="up">Upload voice</button>':''}<button class="btn sm danger" data-a="rmclip">Remove clip</button>`}</div>
+  </div></article>`).join('');
+  $$('.scene',el).forEach(card=>{const s=P.scenes.find(x=>x.id===card.dataset.id);if(s&&s.clip){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.controls=true;v._u=URL.createObjectURL(s.clip.blob);v.src=v._u;$('.sthumb',card).appendChild(v)}})}
+let saveT=null;
+$('#scenes').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const s=P.scenes.find(x=>x.id===t.closest('.scene').dataset.id);
+  if(k==='prompt')s.prompt=t.value;else{s.lines[+t.dataset.i][k]=t.value;if(k==='voice'){s.audio=null}}clearTimeout(saveT);saveT=setTimeout(saveProject,500)});
+$('#scenes').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=P.scenes.find(x=>x.id===b.closest('.scene').dataset.id),a=b.dataset.a;
+  try{
+    if(a==='copy'){const t=clipPrompt(P,s);try{await navigator.clipboard.writeText(t);toast('Prompt copied.','ok',2000)}catch{prompt('Copy this prompt:',t)}}
+    else if(a==='import'){const f=await pickFile('video/*');if(f){await importClip(s,f);renderScenes();toast('Clip imported.','ok',2000)}}
+    else if(a==='rmclip'){s.clip=null;await saveProject();renderScenes()}
+    else if(a==='gen'){b.disabled=true;toast('Generating clip… this can take a few minutes.','info',6000);try{await hfGenerate(P,s);renderScenes();toast('Clip ready.','ok')}catch(er){toast(er.message,'err',9000)}finally{b.disabled=false}}
+    else if(a==='up'){const f=await pickFile('audio/*');if(f){const buf=await decodeBlob(f);s.audio={own:true,lines:[{blob:wavBlob(buf),duration:buf.duration,span:speechSpan(buf)}]};await saveProject();renderScenes()}}
+    else if(a==='rec')await recordScene(s,b);
+  }catch(er){toast(er.message,'err',8000)}});
+let rec=null;
+async function recordScene(s,btn){if(rec){rec.mr.stop();return}let stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch{return toast('Microphone permission denied.','err')}
+  const mr=new MediaRecorder(stream),ch=[];rec={mr};mr.ondataavailable=e=>ch.push(e.data);btn.textContent='⏹ Stop';
+  mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());rec=null;try{const buf=await decodeBlob(new Blob(ch,{type:mr.mimeType}));s.audio={own:true,lines:[{blob:wavBlob(buf),duration:buf.duration,span:speechSpan(buf)}]};await saveProject()}catch{toast('Could not read the recording.','err')}renderScenes()};mr.start()}
+$('#btnGo').onclick=()=>{if(P)runFrom()};
+$('#btnMissing').onclick=async()=>{if(!P||running)return;lockUI(true);$('#runCard').hidden=false;setStep('clips','act');try{await ensureClips(P,(m,f)=>{setMsg(m);$('#barI').style.width=(f*100)+'%'});setStep('clips','done');setMsg('All clips are ready. Press "Generate clips & render video" to build the MP4.','ok')}catch(e){setMsg(e.message,'warn')}renderScenes();lockUI(false)};
+$('#btnSave').onclick=async()=>{if(!P)return;P.title=$('#pTitleIn').value.trim()||P.title;$('#pTitle').textContent=P.title;await saveProject();toast('Saved to your Library.','ok',2000)};
+$('#pTitleIn').oninput=e=>{if(P){P.title=e.target.value;clearTimeout(saveT);saveT=setTimeout(saveProject,500)}};
+$('#btnTrans').onclick=async function(){if(!P||running)return;const t=this.dataset.t;lockUI(true);$('#runCard').hidden=false;setMsg('Translating to '+LANG[t]+'…');try{await translateProject(t);P.final=null;await saveProject();showProject();setMsg(`Translated to ${LANG[t]}. Voices must be generated again. Read the translation, it is AI-written.`,'ok')}catch(e){setMsg(e.message,'err')}lockUI(false)};
+$('#btnCreate').onclick=createVideo;
+
+/* ---------------- Colab job export / finished video import ---------------- */
+function hash32(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+async function shrinkImage(blob,max=640){
+  const bmp=await createImageBitmap(blob);const sc=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+  const jb=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+  return await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(fr.error);fr.readAsDataURL(jb)})}
+async function buildJob(){
+  if(!P)throw new Error('Create a story first.');
+  for(const [i,s] of P.scenes.entries()){if(!s.lines.length||s.lines.some(l=>!l.voice.trim()))throw new Error(`Scene ${i+1} has an empty narration line.`);if(P.subLang!=='off'&&s.lines.some(l=>!l.sub.trim()))throw new Error(`Scene ${i+1} has an empty subtitle line.`)}
+  const chars=[];for(const id of P.charIds){const c=CHARS.find(x=>x.id===id);if(!c)continue;
+    chars.push({name:c.name,desc:c.desc,image_b64:(UI.charMode==='image'&&c.img&&UI.continuity!=='none')?await shrinkImage(c.img):null})}
+  const id=String(P.id).replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+  return{zerocut_job:1,id,title:P.title,created:new Date().toISOString(),engine:'ltx-video-0.9.5',lang:P.lang,gender:P.gender,subLang:P.subLang,duration:P.duration,clipSec:P.clipSec,
+    quality:UI.quality,outputRes:+UI.colabRes,continuity:UI.continuity,seed:hash32(id)%1000000,music:{mood:UI.mood,volume:UI.musVol/100},characters:chars,
+    scenes:P.scenes.map(s=>({lines:s.lines.map(l=>({voice:l.voice.trim(),sub:(l.sub||'').trim()})),prompt:clipPrompt(P,s),character:s.charName||null,sfx:s.sfx||'none'}))}}
+async function jobFile(){const j=await buildJob();const txt=JSON.stringify(j);const slug=(P.title||'video').normalize('NFKD').replace(/[^\w -]/g,'').trim().replace(/\s+/g,'-').slice(0,30)||'video';
+  return{job:j,text:txt,file:new File([txt],`zerocut-job-${slug}-${j.id.slice(0,8)}.json`,{type:'application/json'})}}
+function showColab(){const c=$('#colabCard');if(!c)return;const on=!!P&&UI.engine==='colab';c.hidden=!on;if(!on)return;
+  const n=P.scenes.length,ok=ST.colab&&ST.colab.ok;$('#colabBadge').className='badge '+(ok?'ok':'warn');$('#colabBadge').textContent=ok?'MP4 attached before (not verified)':'NOT TESTED';
+  $('#jobInfo').innerHTML=`${n} scenes = ${n} AI clips of ${P.clipSec} s. Rough time on a free T4: <b>2 to 5 minutes per clip</b>, so about <b>${Math.round(n*2)} to ${Math.round(n*5)} minutes</b> in total plus 5 to 10 minutes of model download at the start. This is my estimate, not a measurement. Colab may give you a GPU for only part of that time. If it stops, run the notebook again: finished clips are kept.`}
+$('#btnShareJob').onclick=async()=>{try{const {file}=await jobFile();if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'ZeroCut job'});toast('Choose Google Drive, folder ZeroCut/jobs.','ok',6000)}else{toast('Sharing files is not available here. Use "Download job file" instead.','err',7000)}}catch(e){if(e&&e.name!=='AbortError')toast(e.message||String(e),'err',8000)}};
+$('#btnDlJob').onclick=async()=>{try{const {file}=await jobFile();const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);toast('Job file downloaded. Upload it to Google Drive → ZeroCut → jobs.','ok',7000)}catch(e){toast(e.message,'err',8000)}};
+$('#btnCopyJob').onclick=async()=>{try{const {text}=await jobFile();try{await navigator.clipboard.writeText(text);toast(`Job copied (${(text.length/1024).toFixed(0)} KB). Paste it into the notebook's job text field.`,'ok',7000)}catch{prompt('Copy this job text:',text)}}catch(e){toast(e.message,'err',8000)}};
+$('#btnAttach').onclick=async()=>{if(!P)return;const f=await pickFile('video/mp4,video/quicktime,video/*');if(!f)return;
+  try{const m=await videoMeta(f);if(!isFinite(m.duration)||m.duration<3)throw new Error('This file is too short to be a finished video.');if(m.h<=m.w)toast('This video is not vertical (9:16). Check that you picked the right file.','err',9000);
+    P.final={blob:f,type:f.type||'video/mp4',duration:m.duration,W:m.w,H:m.h,made:Date.now(),source:'colab'};mark('colab',true,'finished MP4 attached');await saveProject();showFinal();showColab();toast('Attached. Watch it fully before you post it.','ok',6000)}catch(e){toast(e.message,'err',8000)}};
+
+/* ---------------- library ---------------- */
+async function renderLibrary(){
+  const ps=(await dbAll('projects')).sort((a,b)=>b.updated-a.updated);
+  $('#projList').innerHTML=ps.length?ps.map(p=>`<div class="card item" data-id="${p.id}"><div class="t"><b>${esc(p.title)}</b><span>${LANG[p.lang]} · ${p.scenes.length} scenes · ${p.scenes.filter(s=>s.clip).length} clips · ${p.final?'video ready':'draft'} · ${new Date(p.updated).toLocaleDateString()}</span></div><div class="row"><button class="btn sm pri" data-a="open">Open</button><button class="btn sm danger" data-a="del">Delete</button></div></div>`).join(''):'<div class="note">No saved projects yet. Create a video and it appears here.</div>';
+  CHARS=await dbAll('characters');renderChars()}
+function renderChars(){
+  $('#charList').innerHTML=CHARS.length?CHARS.map(c=>`<div class="card item" data-id="${c.id}"><div class="t"><b>${esc(c.name)}</b><span>${esc(c.desc)}${c.img?' · reference image':''}</span></div><div class="row"><button class="btn sm" data-a="edit">Edit</button><button class="btn sm danger" data-a="del">Delete</button></div></div>`).join(''):'<div class="note">No characters yet. A character keeps the same look across scenes and videos.</div>';
+  $('#charChips').innerHTML=CHARS.length?CHARS.map(c=>`<button class="chip ${UI.chars.includes(c.id)?'on':''}" data-id="${c.id}">${esc(c.name)}</button>`).join(''):'<span class="dim" style="font-size:13px">No characters yet.</span>'}
+$('#charChips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const id=b.dataset.id;UI.chars=UI.chars.includes(id)?UI.chars.filter(x=>x!==id):[...UI.chars,id];saveUI();renderChars()});
+$('#projList').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.item').dataset.id;
+  if(b.dataset.a==='open'){P=await dbGet('projects',id);setView('create');$('#idea').value=P.idea;showProject();resetSteps();setMsg('');$('#runCard').hidden=true}
+  else if(b.dataset.a==='del'){await dbDel('projects',id);if(P&&P.id===id){P=null;$('#projCard').hidden=true}renderLibrary()}});
+let editId=null;
+$('#charList').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.item').dataset.id,c=CHARS.find(x=>x.id===id);
+  if(b.dataset.a==='edit'){editId=id;$('#chName').value=c.name;$('#chDesc').value=c.desc;toast('Editing: save to update. Choose a new image only to replace it.','info')}
+  else{await dbDel('characters',id);UI.chars=UI.chars.filter(x=>x!==id);saveUI();renderLibrary()}});
+$('#btnChSave').onclick=async()=>{const name=$('#chName').value.trim(),desc=$('#chDesc').value.trim();if(!name||!desc)return toast('A character needs a name and a visual description.','err');
+  const f=$('#chImg').files[0],ex=editId&&CHARS.find(c=>c.id===editId);const c={id:editId||uid(),name,desc,img:f||(ex&&ex.img)||null};await dbPut('characters',c);editId=null;$('#chName').value='';$('#chDesc').value='';$('#chImg').value='';await renderLibrary();toast('Character saved.','ok',2000)};
+$('#btnChClear').onclick=()=>{editId=null;$('#chName').value='';$('#chDesc').value='';$('#chImg').value=''};
+
+/* ---------------- settings UI ---------------- */
+const SF=['textProv','groqModel','groqKey','gemModel','gemKey','hfToken','hfSpace','hfProfile','hfEndpoint','hfCustom','azKey','azRegion'];
+SF.forEach(k=>{const el=$('#'+k);el.value=S[k];el.addEventListener('change',()=>{S[k]=el.value.trim?el.value.trim():el.value;if(k==='hfCustom')S[k]=el.value;saveS();updWarn()})});
+$('#btnTextTest').onclick=async function(){const o=$('#textTestOut');o.style.display='block';o.textContent='Testing '+S.textProv+'…';this.disabled=true;
+  try{const j=await llm('Reply with JSON only.','Return {"ok":"yes"}');o.textContent='Connected. The AI answered: '+JSON.stringify(j)}catch(e){mark('groq',false);o.textContent='Failed: '+e.message}this.disabled=false};
+$('#btnHfTest').onclick=async function(){const out=$('#hfOut');out.style.display='block';out.textContent='Connecting…';this.disabled=true;
+  try{const {app}=await hfClient();const api=await app.view_api();out.textContent='Connected. Endpoints this Space exposes (named ones are callable):\n\n'+JSON.stringify(api.named_endpoints||api,null,1).slice(0,6000)}catch(e){out.textContent='Failed: '+(e.message||String(e))}this.disabled=false};
+$('#btnHfClip').onclick=async function(){const out=$('#hfClipOut'),v=$('#hfClipV');out.style.display='block';v.style.display='none';this.disabled=true;
+  out.textContent='Generating one real test clip. This can take 1 to 5 minutes and uses part of today\'s free GPU quota. Keep this tab open…';
+  const tmp={charName:null,prompt:'A small orange cat walks across a sunny garden, looking around, natural movement'};
+  try{await hfGenerate({style:'cinematic',clipSec:3},tmp);if(v._u)URL.revokeObjectURL(v._u);v._u=URL.createObjectURL(tmp.clip.blob);v.src=v._u;v.style.display='block';
+    out.textContent=`Success. A real AI video clip was generated and downloaded: ${tmp.clip.duration.toFixed(1)} s, ${tmp.clip.w}×${tmp.clip.h}. Watch it below. Judge the quality yourself.`}
+  catch(e){mark('hf',false);out.textContent='Failed: '+(e.message||e)}this.disabled=false};
+async function playTest(lang,gender){const text=lang==='sq'?'Përshëndetje! Unë jam zëri shqip i ZeroCut. Sot do të krijojmë një video të bukur me ç, ë, gj dhe sh.':'Hello! This is the English voice of ZeroCut. Let us make something great today.';
+  try{toast('Generating test voice…','info',3000);const key=lang==='sq'?(gender==='f'?'az_sq_f':'az_sq_m'):null;try{const r=await synthLine(text,lang,gender),c=AC();await c.resume();const s=c.createBufferSource();s.buffer=r.buf;s.connect(c.destination);s.start();if(key)mark(key,true);toast('Playing '+(r.buf.duration).toFixed(1)+' s of audio. If you hear nothing, check volume and the iPhone silent switch.','ok',6000)}catch(e){if(key)mark(key,false);throw e}}catch(e){toast(e.message,'err',9000)}}
+$('#btnTestSq').onclick=()=>playTest('sq','f');$('#btnTestSqM').onclick=()=>playTest('sq','m');$('#btnTestEn').onclick=()=>playTest('en',UI.gender);
+(async()=>{try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();const e=await navigator.storage.estimate();$('#storeInfo').textContent=`Browser storage used: ${(e.usage/1048576).toFixed(0)} MB of ${(e.quota/1048576).toFixed(0)} MB available.`}catch{$('#storeInfo').textContent='Storage details are not available in this browser.'}})();
+
+/* ---------------- create form wiring ---------------- */
+function setSeg(k,v){const seg=$(`.seg[data-k=${k}]`);$$('button',seg).forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)))}
+$$('.seg').forEach(seg=>seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=seg.dataset.k,v=b.dataset.v;UI[k]=v;
+  if(k==='sub')UI.subTouched=true;
+  if(k==='lang'&&!UI.subTouched){UI.sub=v;setSeg('sub',v)}
+  setSeg(k,v);saveUI();updWarn()}));
+['engine','quality','continuity','colabRes','clipSec','mood','voiceMode','enEngine','charMode','res'].forEach(k=>{const el=$('#'+k);el.value=UI[k];el.addEventListener('change',()=>{UI[k]=el.value;saveUI();applyEngineUI();if(P)renderScenes()})});
+$('#musVol').value=UI.musVol;$('#musVolV').textContent=UI.musVol;$('#musVol').oninput=e=>{UI.musVol=+e.target.value;$('#musVolV').textContent=e.target.value;saveUI()};
+$('#review').checked=UI.review;$('#review').onchange=e=>{UI.review=e.target.checked;saveUI()};
+['lang','gender','sub','dur','style'].forEach(k=>setSeg(k,UI[k]));
+function needAzure(){return UI.engine!=='colab'&&UI.voiceMode==='ai'&&(UI.lang==='sq'||UI.enEngine==='azure')&&!(S.azKey&&S.azRegion)}
+function updWarn(){const w=$('#azWarn');
+  if(UI.engine==='colab'){w.hidden=UI.lang!=='sq';w.innerHTML='<b>Albanian narration needs an Azure Speech key.</b> In Colab mode the voice is made inside the notebook, so you type the Azure key there (not here). Without it the notebook stops before using the GPU.';return}
+  w.innerHTML='<b>Azure Speech key + region required.</b> Albanian AI voices come from Azure and will not work without them. Add both in Settings, or pick "My own recording or upload" under Advanced settings → Voice source.';w.hidden=!needAzure()}
+function applyEngineUI(){const c=UI.engine==='colab';$$('.colabOnly').forEach(e=>e.hidden=!c);$$('.browserOnly').forEach(e=>e.hidden=c);$('#browserActs').hidden=c;showColab();updWarn()}
+function setView(v){$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='library')renderLibrary();window.scrollTo(0,0)}
+$$('#nav button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+renderLibrary().catch(()=>{});renderStatus();applyEngineUI();
+
+/* test hooks (used by my automated tests; harmless in normal use) */
+window.ZC={mark,ST,buildJob,jobFile,shrinkImage,CHARS:()=>CHARS,lineSubEvents,buildTimeline,drawSubs,renderProject,wavBlob,decodeBlob,speechSpan,fillTpl,UI,S,get P(){return P},set P(v){P=v},saveProject,videoMeta,AC};
+</script>
+</body>
+</html>
